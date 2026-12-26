@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DS Computer Classes | Form by Siddhesh Thakral</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: #030712; color: #f8fafc; min-height: 100vh; display: flex; justify-content: center; padding: 18px 14px 40px; overflow-x: hidden; position: relative; }
+    .orb { position: fixed; border-radius: 50%; filter: blur(80px); z-index: 0; opacity: 0.45; pointer-events: none; animation: floatOrb 8s ease-in-out infinite alternate; }
+    .orb-1 { width: 260px; height: 260px; background: #2563eb; top: -60px; left: -60px; }
+    .orb-2 { width: 240px; height: 240px; background: #7c3aed; bottom: 40px; right: -60px; animation-delay: 2s; }
+    @keyframes floatOrb { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(25px, 35px) scale(1.15); } }
+    .container { width: 100%; max-width: 450px; position: relative; z-index: 2; }
+    .creator-bar { text-align: center; margin-bottom: 14px; }
+    .creator-pill { display: inline-block; background: linear-gradient(90deg, rgba(37, 99, 235, 0.25), rgba(124, 58, 237, 0.25)); border: 1px solid rgba(167, 139, 250, 0.45); color: #e2e8f0; padding: 6px 16px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.6px; }
+    .creator-pill span { color: #38bdf8; }
+    .hero { background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(16px); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 24px; padding: 26px 20px; text-align: center; margin-bottom: 20px; box-shadow: 0 0 35px rgba(37, 99, 235, 0.25); }
+    .badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.4); color: #38bdf8; padding: 5px 14px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 12px; }
+    .dot { width: 7px; height: 7px; background: #22c55e; border-radius: 50%; box-shadow: 0 0 8px #22c55e; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: 0.5; } }
+    .hero h1 { font-size: 26px; font-weight: 800; letter-spacing: 0.5px; background: linear-gradient(90deg, #ffffff, #38bdf8, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
+    .typing-wrap { font-size: 14px; color: #cbd5e1; min-height: 22px; margin-bottom: 14px; }
+    .mentor-name { color: #f8fafc; font-weight: 700; }
+    .typing-text { color: #38bdf8; font-weight: 700; border-right: 2px solid #38bdf8; padding-right: 3px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+    .stat-item h4 { font-size: 16px; color: #f8fafc; font-weight: 800; }
+    .stat-item span { font-size: 11px; color: #94a3b8; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; background: rgba(15, 23, 42, 0.85); padding: 6px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.1); }
+    .tab-btn { flex: 1; padding: 11px 8px; border-radius: 10px; border: none; background: transparent; color: #94a3b8; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.25s ease; }
+    .tab-btn.active { background: linear-gradient(135deg, #2563eb, #6366f1); color: #ffffff; box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4); }
+    .courses { display: flex; flex-direction: column; gap: 12px; margin-bottom: 22px; }
+    .card { background: rgba(30, 41, 59, 0.78); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 16px; display: flex; justify-content: space-between; align-items: center; animation: fadeScale 0.35s ease forwards; }
+    @keyframes fadeScale { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+    .card-info h4 { font-size: 15px; font-weight: 700; color: #f8fafc; margin-bottom: 4px; }
+    .card-info p { font-size: 12px; color: #94a3b8; line-height: 1.4; }
+    .tag { font-size: 11px; font-weight: 700; background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); padding: 5px 10px; border-radius: 999px; white-space: nowrap; margin-left: 10px; }
+    .booking { background: linear-gradient(160deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.98)); border: 1px solid rgba(99, 102, 241, 0.45); border-radius: 22px; padding: 20px; }
+    .booking h3 { font-size: 17px; font-weight: 700; color: #f8fafc; margin-bottom: 4px; }
+    .booking p { font-size: 12px; color: #94a3b8; margin-bottom: 14px; }
+    input, select { width: 100%; padding: 12px 14px; margin-bottom: 12px; border-radius: 12px; border: 1px solid rgba(148, 163, 184, 0.25); background: rgba(2, 6, 23, 0.85); color: #f8fafc; font-size: 14px; outline: none; }
+    input:focus, select:focus { border-color: #38bdf8; }
+    .submit-btn { width: 100%; padding: 14px; border: none; border-radius: 14px; background: linear-gradient(90deg, #2563eb, #6366f1); color: #ffffff; font-weight: 800; font-size: 15px; cursor: pointer; }
+    .status-msg { display: none; margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.4); color: #4ade80; font-size: 12.5px; font-weight: 600; text-align: center; }
+    .disclaimer-box { margin-top: 20px; padding: 12px 14px; border-radius: 14px; background: rgba(245, 158, 11, 0.08); border: 1px dashed rgba(245, 158, 11, 0.4); text-align: center; font-size: 11.5px; color: #fbbf24; line-height: 1.5; }
+    .footer { text-align: center; font-size: 11px; color: #64748b; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="container">
+    <div class="creator-bar">
+      <div class="creator-pill">Form by <span>Siddhesh Thakral</span></div>
+    </div>
+    <div class="hero">
+      <span class="badge"><span class="dot"></span> Dwarkapuri, Lashkar • Gwalior</span>
+      <h1>DS COMPUTER CLASSES</h1>
+      <div class="typing-wrap"><span class="mentor-name">Deepak Sen</span> • <span class="typing-text" id="typing"></span></div>
+      <div class="stats">
+        <div class="stat-item"><h4>100%</h4><span>Practical Lab</span></div>
+        <div class="stat-item"><h4>8AM–8PM</h4><span>Flexible Batches</span></div>
+        <div class="stat-item"><h4>Certified</h4><span>Diploma &amp; Code</span></div>
+      </div>
+    </div>
+    <div class="tabs">
+      <button type="button" class="tab-btn active" onclick="filterCourses('all', this)">All Programs</button>
+      <button type="button" class="tab-btn" onclick="filterCourses('coding', this)">Programming</button>
+      <button type="button" class="tab-btn" onclick="filterCourses('diploma', this)">Diploma &amp; IT</button>
+    </div>
+    <div class="courses" id="courseList">
+      <div class="card" data-cat="coding">
+        <div class="card-info">
+          <h4>Python &amp; Logic Building</h4>
+          <p>From core syntax to real-world automation &amp; mini projects.</p>
+        </div>
+        <span class="tag">Trending</span>
+      </div>
+      <div class="card" data-cat="coding">
+        <div class="card-info">
+          <h4>C, C++ &amp; Java Programming</h4>
+          <p>Object-oriented programming for school &amp; college CS students.</p>
+        </div>
+        <span class="tag">Core CS</span>
+      </div>
+      <div class="card" data-cat="diploma">
+        <div class="card-info">
+          <h4>DCA &amp; PGDCA Diploma</h4>
+          <p>University-recognized computer diploma for government &amp; IT jobs.</p>
+        </div>
+        <span class="tag">Diploma</span>
+      </div>
+      <div class="card" data-cat="diploma">
+        <div class="card-info">
+          <h4>MS Office &amp; Digital Skills</h4>
+          <p>Advanced Excel, Word, PowerPoint &amp; high-speed typing mastery.</p>
+        </div>
+        <span class="tag">Essential</span>
+      </div>
+    </div>
+    <div class="booking">
+      <h3>Quick Admission &amp; Demo Form</h3>
+      <p>Fill in your details below to preview the inquiry submission.</p>
+      <input type="text" id="studentName" placeholder="Enter Student Full Name" />
+      <select id="courseName">
+        <option value="Python & Logic Building">Python &amp; Logic Building</option>
+        <option value="C, C++ & Java Programming">C, C++ &amp; Java Programming</option>
+        <option value="DCA / PGDCA Diploma">DCA / PGDCA Diploma</option>
+        <option value="MS Office & Digital Skills">MS Office &amp; Digital Skills</option>
+      </select>
+      <button type="button" class="submit-btn" onclick="submitDemo()">Submit Inquiry ➤</button>
+      <div class="status-msg" id="statusMsg"></div>
+    </div>
+    <div class="disclaimer-box">
+      <strong>Disclaimer:</strong> This website has been created strictly for personal practice and portfolio review purposes. No real admissions, fees, or bookings are processed here.
+    </div>
+    <div class="footer">UI Concept Demo by Siddhesh Thakral • Built with HTML, CSS &amp; JavaScript</div>
+  </div>
+  <script>
+    const words = ["Python & AI Basics", "C, C++ & Java", "DCA & PGDCA Diploma", "Practical Coding"];
+    let wordIndex = 0, charIndex = 0, isDeleting = false;
+    const typingEl = document.getElementById("typing");
+    function typeEffect() {
+      const currentWord = words[wordIndex];
+      typingEl.textContent = isDeleting ? currentWord.substring(0, charIndex--) : currentWord.substring(0, charIndex++);
+      let speed = isDeleting ? 50 : 95;
+      if (!isDeleting && charIndex === currentWord.length + 1) { speed = 1400; isDeleting = true; }
+      else if (isDeleting && charIndex === 0) { isDeleting = false; wordIndex = (wordIndex + 1) % words.length; speed = 300; }
